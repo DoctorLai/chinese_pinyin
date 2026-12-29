@@ -1,3 +1,6 @@
+// One character per line, followed by its readings in Pinyin with a tone from 1 to 5.
+// Tone 5 is the neutral tone and "v" stands for "ü". Only the first reading is used.
+module.exports = `
 丂yu2,kao3
 丄shang4
 丅xia4
@@ -20518,3 +20521,4 @@
 ti1
 pi4
 yan3
+`;

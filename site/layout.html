@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="keywords" content="{{keywords}}" />
+    <link rel="canonical" href="{{url}}" />
+    {{alternates}}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{url}}" />
+    <meta
+      property="og:image"
+      content="https://opengraph.githubassets.com/1/DoctorLai/chinese_pinyin"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{root}}styles.css" />
+    <script src="{{root}}theme-init.js"></script>
+    {{services}}
+  </head>
+  <body>
+    {{body}}
+    <footer>
+      {{notices}}
+      <p>
+        <a href="{{root}}docs.html">{{docs}}</a>
+        <a href="{{root}}privacy.html">{{privacyLink}}</a>
+        <a href="https://github.com/DoctorLai/chinese_pinyin">{{source}}</a>
+        <a href="https://www.npmjs.com/package/chinese_pinyin">npm</a>
+        <a href="https://github.com/DoctorLai/chinese_pinyin/issues"
+          >{{issues}}</a
+        >
+      </p>
+      <p>{{version}} <bdi id="version">{{revision}}</bdi></p>
+    </footer>
+  </body>
+</html>

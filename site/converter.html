@@ -1,0 +1,90 @@
+<header>
+  <div>
+    <h1>{{title}}</h1>
+    <p>{{tagline}}</p>
+  </div>
+  <div class="toolbar">
+    <label>
+      {{language}}
+      <select id="language" autocomplete="off">
+        {{languageOptions}}
+      </select>
+    </label>
+    <button id="theme" type="button">{{darkMode}}</button>
+  </div>
+</header>
+
+<main>
+  <noscript>
+    <p lang="en">This page needs JavaScript to convert text.</p>
+  </noscript>
+
+  <div class="panes">
+    <section>
+      <label for="input">{{input}}</label>
+      <textarea
+        id="input"
+        lang="zh"
+        dir="auto"
+        rows="5"
+        spellcheck="false"
+        placeholder="{{inputPlaceholder}}"
+      ></textarea>
+      <div class="actions">
+        <button id="example" type="button">{{example}}</button>
+        <button id="clear" type="button">{{clear}}</button>
+      </div>
+    </section>
+    <section>
+      <label for="output">{{output}}</label>
+      <textarea
+        id="output"
+        lang="zh-Latn"
+        dir="ltr"
+        rows="5"
+        spellcheck="false"
+        readonly
+      ></textarea>
+      <div class="actions">
+        <button id="copy" class="primary" type="button">{{copy}}</button>
+        <span id="status" role="status" data-copied="{{copied}}"></span>
+      </div>
+    </section>
+  </div>
+
+  <form id="settings">
+    <label>
+      {{format}}
+      <select name="format">
+        <option value="pinyin">{{formatPinyin}}</option>
+        <option value="firstLetters">{{formatFirstLetters}}</option>
+        <option value="slugify">{{formatSlug}}</option>
+      </select>
+    </label>
+    <label>
+      {{tone}}
+      <select name="tone">
+        <option value="none">{{toneNone}}</option>
+        <option value="mark" selected>{{toneMark}}</option>
+        <option value="number">{{toneNumber}}</option>
+      </select>
+    </label>
+    <label>
+      <input name="tidy" type="checkbox" checked />
+      {{tidy}}
+    </label>
+    <label>
+      <input name="capitalize" type="checkbox" />
+      {{capitalize}}
+    </label>
+  </form>
+  <p>{{privacy}}</p>
+
+  <h2>{{usage}}</h2>
+  <pre dir="ltr"><code>npm install chinese_pinyin</code></pre>
+  <pre dir="ltr"><code>const pinyin = require("chinese_pinyin");
+
+<span id="call">pinyin(text)</span>;</code></pre>
+  <p><a href="{{root}}docs.html">{{docs}}</a></p>
+</main>
+<script src="{{root}}main.js" defer></script>
