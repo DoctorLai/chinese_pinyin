@@ -1,31 +1,71 @@
 {
   "name": "chinese_pinyin",
-  "version": "1.0.5",
-  "description": "Convert a Chinese String (e.g. Address) to Pinyin",
-  "main": "index.js",
-  "directories": {
-    "test": "test"
-  },
-  "dependencies": {
-    "chai": "^4.1.2",
-    "mocha": "^10.2.0"
-  },
-  "devDependencies": {},
-  "scripts": {
-    "test": "mocha"
+  "version": "1.1.0",
+  "description": "Convert Chinese text to Pinyin in Node.js, the browser or the terminal, with tone marks, URL slugs and no dependencies",
+  "keywords": [
+    "chinese",
+    "pinyin",
+    "hanzi",
+    "mandarin",
+    "romanization",
+    "transliteration",
+    "tone",
+    "slug",
+    "slugify",
+    "cli"
+  ],
+  "homepage": "https://github.com/DoctorLai/chinese_pinyin#readme",
+  "bugs": {
+    "url": "https://github.com/DoctorLai/chinese_pinyin/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DoctorLai/chinese_pinyin.git"
   },
-  "keywords": [
-    "chinese",
-    "pinyin"
-  ],
-  "author": "justyy <dr.zhihua.lai@gmail.com> (https://helloacm.com)",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/DoctorLai/chinese_pinyin/issues"
+  "author": "justyy <dr.zhihua.lai@gmail.com> (https://helloacm.com)",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "bin": {
+    "chinese_pinyin": "bin/chinese_pinyin.js"
   },
-  "homepage": "https://github.com/DoctorLai/chinese_pinyin#readme"
+  "files": [
+    "bin/",
+    "data/",
+    "lib/",
+    "index.d.ts",
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run coverage && npm run build && npm run smoke",
+    "ci": "npm ci && npm run check",
+    "coverage": "vitest run --coverage",
+    "dev": "node scripts/build.mjs --serve",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "prepublishOnly": "npm run check",
+    "smoke": "node scripts/smoke.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "happy-dom": "^21.0.4",
+    "marked": "^18.4.5",
+    "marked-gfm-heading-id": "^4.1.5",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
 }

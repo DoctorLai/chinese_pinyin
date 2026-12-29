@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# The dictionary keeps its original CRLF line endings, so its history stays readable.
+# It is data, so it does not count towards the repository's language statistics.
+data/pinyin.js -text linguist-vendored
+
+package-lock.json linguist-generated

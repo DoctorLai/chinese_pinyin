@@ -1,0 +1,38 @@
+name: Bug report
+description: The package, the command or the website does something wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every character has one fixed reading, so a word such as 重要 can come out wrong.
+        That is a [known limit](https://github.com/DoctorLai/chinese_pinyin#limits),
+        and the `readings` option works around it.
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The text and the options, or the command you ran.
+      placeholder: 'pinyin("你好", { tone: "mark" })'
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The version of chinese_pinyin, and of Node.js or your browser.
+      placeholder: chinese_pinyin 1.1.0, Node.js 26.0.0
+    validations:
+      required: true

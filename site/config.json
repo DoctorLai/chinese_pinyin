@@ -1,0 +1,12 @@
+{
+  "url": "https://doctorlai.github.io/chinese_pinyin/",
+  "keywords": "Chinese to Pinyin, Pinyin converter, hanzi to Pinyin, tone marks, URL slug, 汉字转拼音, 漢字轉拼音, npm package, Node.js, JavaScript",
+  "analytics": {
+    "enabled": true,
+    "src": "https://doctorlai.github.io/ga.js"
+  },
+  "adsense": {
+    "enabled": true,
+    "client": "ca-pub-5311181282559050"
+  }
+}
