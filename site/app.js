@@ -1,5 +1,5 @@
 import pinyin from "../index.js";
-import { isSupported, matchLanguage, pathOf } from "./languages.mjs";
+import { isSupported, LANGUAGES, matchLanguage, pathOf } from "./languages.mjs";
 import { load, save } from "./storage.js";
 import { isDark, toggleTheme } from "./theme.js";
 
@@ -125,10 +125,12 @@ function startLanguage() {
   }
 
   select.addEventListener("change", () => {
-    const chosen = select.value;
-    save("language", chosen);
+    const { code } = LANGUAGES.find(
+      (language) => language.code === select.value,
+    );
+    save("language", code);
     // The browser can come back to this page, which should then show its own language.
     select.value = current;
-    location.assign((current === "en" ? "./" : "../") + pathOf(chosen));
+    location.assign((current === "en" ? "./" : "../") + pathOf(code));
   });
 }
