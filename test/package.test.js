@@ -19,8 +19,11 @@ const run = (command, args, cwd = project) =>
 beforeAll(async () => {
   project = await mkdtemp(join(tmpdir(), "chinese_pinyin-"));
   await writeFile(join(project, "package.json"), "{}");
-  const [{ filename }] = JSON.parse(
-    run("npm", ["pack", "--json", "--pack-destination", project], "."),
+  // npm 12 prints an object with the name of the package as the key, and older versions an array.
+  const [{ filename }] = Object.values(
+    JSON.parse(
+      run("npm", ["pack", "--json", "--pack-destination", project], "."),
+    ),
   );
   run("npm", ["install", "--offline", "--no-audit", "--no-fund", filename]);
 }, 60_000);

@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # GitHub counts the languages some time after a push, so the badge needs another update.
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -70,7 +74,7 @@ jobs:
   # The main branch is protected, so badges are committed to a branch of their own.
   badges:
     name: Update badges
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ github.event_name != 'pull_request' }}
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 5
